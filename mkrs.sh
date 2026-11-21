@@ -15,7 +15,7 @@ fi
 mkdir -p "$TARGET_DIR"
 
 if [ "$CATEGORY" == "abc" ]; then
-    PROBLEMS="a b c d e f g"
+    PROBLEMS="a b c d e f g h"
 elif [ "$CATEGORY" == "arc" ]; then
     PROBLEMS="a b c d e f g h"
 elif [ "$CATEGORY" == "ahc" ]; then
@@ -63,16 +63,17 @@ for PROBLEM in $PROBLEMS; do
     fi
 done
 
-if [ ! -f "${TARGET_DIR}/gen.py" ]; then
-    cat << 'EOF' > "${TARGET_DIR}/gen.py"
-import random
+if [ ! -f "${TARGET_DIR}/gen.rs" ]; then
+    cp "./scripts/templates/gen.rs" "${TARGET_DIR}/gen.rs"
+fi
 
-n = random.randint(1, 10)
-a = [random.randint(1, 100) for _ in range(n)]
+if ! grep -Eq '^path *= *"gen.rs"' "$LOCAL_CARGO"; then
+    cat >> "$LOCAL_CARGO" <<'EOL'
 
-print(n)
-print(*a)
-EOF
+[[bin]]
+name = "gen"
+path = "gen.rs"
+EOL
 fi
 
 if [ ! -f "${TARGET_DIR}/naive.rs" ]; then
