@@ -1,7 +1,7 @@
 interface:
   display_name: "AtCoder Contest Review"
-  short_description: "Review completed AtCoder solutions for contest-time improvements"
-  default_prompt: "Use $atcoder-contest-review to review ABC473 for practical improvements useful during contests."
+  short_description: "Review solved and unsolved AtCoder problems and Rust approaches"
+  default_prompt: "Use $atcoder-contest-review to review all problems in ABC485, explaining how to discover the ideas and implement them in Rust."
 
 policy:
   allow_implicit_invocation: true
