@@ -21,7 +21,34 @@ use std::ops::Bound::{self, Excluded, Included, Unbounded};
 #[allow(unused_variables)]
 fn main() {
     input! {
-
+        n: usize, m: usize,
+        S: [Chars; n],
+    }
+    for i in 0..n {
+        let mut ok = true;
+        for j in 0..m {
+            if S[i][j] == 'o' {
+                ok = false;
+                break;
+            }
+        }
+        if ok {
+            println!("Faucet {}", i + 1);
+            return;
+        }
+    }
+    for j in 0..m {
+        let mut ok = true;
+        for i in 0..n {
+            if S[i][j] == 'o' {
+                ok = false;
+                break;
+            }
+        }
+        if ok {
+            println!("Drain {}", j + 1);
+            return;
+        }
     }
 }
 

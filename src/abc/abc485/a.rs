@@ -21,7 +21,12 @@ use std::ops::Bound::{self, Excluded, Included, Unbounded};
 #[allow(unused_variables)]
 fn main() {
     input! {
-
+        a: i64, b: i64,
+    }
+    if a * b > 0 {
+        println!("Yes");
+    } else {
+        println!("No");
     }
 }
 

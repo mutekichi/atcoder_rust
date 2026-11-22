@@ -21,8 +21,66 @@ use std::ops::Bound::{self, Excluded, Included, Unbounded};
 #[allow(unused_variables)]
 fn main() {
     input! {
-
+        n: usize,
+        S: Chars,
     }
+    let mut left = 0;
+    {
+        let mut ok = vec![false; 3];
+        for i in 0..n {
+            ok[S[i].to_idx()] = true;
+            if ok.iter().all(|&v| v) {
+                left = i;
+                break;
+            }
+        }
+    }
+    let mut right = 0;
+    {
+        let mut ok = vec![false; 3];
+        for i in (0..n).rev() {
+            ok[S[i].to_idx()] = true;
+            if ok.iter().all(|&v| v) {
+                right = i;
+                break;
+            }
+        }
+    }
+    md!(left, right);
+    if left >= right {
+        println!("0");
+        return;
+    }
+    let mut T = vec![];
+
+    for i in left + 1..right {
+        let v = S[i].to_idx();
+        T.push(v);
+    }
+    let n = T.len();
+    let _ = S;
+    md!(T.iter().join(" "));
+
+    let mut counts = vec![0; 3];
+    let mut ans = 0;
+    let mut l = 0;
+    for r in 0..n {
+        counts[T[r]] += 1;
+        if counts.iter().any(|&v| v == 0usize) {
+            continue;
+        }
+        loop {
+            ans += n - r;
+            md!(l, r, ans);
+            md!(counts.iter().join(" "));
+            counts[T[l]] -= 1;
+            l += 1;
+            if counts.iter().any(|&v| v == 0) {
+                break;
+            }
+        }
+    }
+    println!("{}", ans);
 }
 
 const INF_I64: i64 = 1 << 60;
@@ -67,7 +125,7 @@ trait AsciiExt {
 
 impl AsciiExt for char {
     fn to_idx(self) -> usize {
-        (self as u8 - b'a') as usize
+        (self as u8 - b'A') as usize
     }
 }
 

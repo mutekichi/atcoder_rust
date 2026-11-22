@@ -21,8 +21,46 @@ use std::ops::Bound::{self, Excluded, Included, Unbounded};
 #[allow(unused_variables)]
 fn main() {
     input! {
-
+        n: usize,
+        C: [Usize1; n],
     }
+    let mut ans = vec![];
+    let mut prev_color = C[0];
+    let mut run = 1;
+    let mut rl = vec![];
+    for i in 1..n {
+        if C[i] == prev_color {
+            run += 1;
+        }
+        else {
+            rl.push(run);
+            prev_color = C[i];
+            run = 1;
+        }
+    }
+    rl.push(run);
+    md!(rl.iter().join(" "));
+
+    for i in 0..rl.len() {
+        let run = rl[i];
+        if i == 0 {
+            for v in (1..=run).rev(){
+                ans.push(v);
+            }
+        }
+        else if i != rl.len() - 1 {
+            for v in 1..=run {
+                ans.push(min(v, run + 1 - v));
+            }
+        }
+        else {
+            for v in 1..=run {
+                ans.push(v)
+            }
+        }
+    }
+
+    println!("{}", ans.iter().join(" "));
 }
 
 const INF_I64: i64 = 1 << 60;

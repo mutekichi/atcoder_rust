@@ -21,8 +21,40 @@ use std::ops::Bound::{self, Excluded, Included, Unbounded};
 #[allow(unused_variables)]
 fn main() {
     input! {
-
+        n: usize, m: usize,
+        UVC: [(Usize1, Usize1, Usize1); m],
     }
+    let mut graph = vec![vec![]; n];
+    let mut seen = vec![INF_USIZE - 1; n];
+    for (u, v, c) in UVC {
+        graph[u].push((v, c));
+    }
+    let mut queue = VecDeque::new();
+    queue.push_back((0, INF_USIZE, 0));
+    while let Some((v, color, dist)) = queue.pop_front() {
+        if v == n - 1 {
+            println!("{}", dist);
+            return;
+        }
+        for &(nv, edge_color) in &graph[v] {
+            if color == edge_color {
+                continue;
+            } else if seen[nv] == INF_USIZE {
+                // completely seen
+                continue;
+            } else if seen[nv] == INF_USIZE - 1 {
+                // not visited
+                seen[nv] = edge_color;
+                queue.push_back((nv, edge_color, dist + 1));
+            } else if seen[nv] == edge_color {
+                continue;
+            } else {
+                seen[nv] = INF_USIZE;
+                queue.push_back((nv, edge_color, dist + 1));
+            }
+        }
+    }
+    println!("{}", -1);
 }
 
 const INF_I64: i64 = 1 << 60;
