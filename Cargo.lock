@@ -85,6 +85,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "abc226"
+version = "0.1.0"
+dependencies = [
+ "itertools",
+ "memoise",
+ "num-integer",
+ "proconio",
+ "rand",
+ "superslice",
+]
+
+[[package]]
 name = "abc310"
 version = "0.1.0"
 dependencies = [
