@@ -1,5 +1,6 @@
 #!/bin/bash
 # USAGE: ./mkrs.sh [contest_number] (category)
+# Categories: abc (default), arc, ahc, awc
 
 NUMBER=$1
 CATEGORY=${2:-abc}
@@ -7,8 +8,8 @@ PREFIX="${CATEGORY}${NUMBER}"
 TARGET_DIR="./src/${CATEGORY}/${PREFIX}"
 TEMPLATE="./template.rs"
 
-if [[ "$CATEGORY" != "abc" && "$CATEGORY" != "arc" && "$CATEGORY" != "ahc" ]]; then
-    echo "Error: Category must be abc, arc, or ahc."
+if [[ "$CATEGORY" != "abc" && "$CATEGORY" != "arc" && "$CATEGORY" != "ahc" && "$CATEGORY" != "awc" ]]; then
+    echo "Error: Category must be abc, arc, ahc, or awc."
     exit 1
 fi
 
@@ -20,6 +21,8 @@ elif [ "$CATEGORY" == "arc" ]; then
     PROBLEMS="a b c d e f g h"
 elif [ "$CATEGORY" == "ahc" ]; then
     PROBLEMS="a"
+elif [ "$CATEGORY" == "awc" ]; then
+    PROBLEMS="a b c d e f"
 fi
 
 LOCAL_CARGO="${TARGET_DIR}/Cargo.toml"

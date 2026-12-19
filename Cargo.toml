@@ -12,7 +12,8 @@ rand = { workspace = true }
 memoise = { workspace = true }
 
 [workspace]
-members = ["src/abc/*", "src/arc/*", "src/ahc/*"]
+# ABC, ARC, AHC, AWC (including categories without any contests yet)
+members = ["src/a[brhw]c/*"]
 resolver = "2"
 
 [workspace.dependencies]
