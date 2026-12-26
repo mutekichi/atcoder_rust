@@ -24,7 +24,7 @@ fn main() {
         n: usize, m: usize,
         SL: [(Usize1, usize); n],
     }
-    let mut st = SegmentTree::new(&vec![0; 2 * m], |a, b| a + b, 0);
+    let mut st = SegmentTree::new(&vec![0usize; 2 * m], |a, b| a + b, 0);
     let mut starts = vec![vec![]; m];
     let mut ends = vec![vec![]; 2 * m];
     for &(s, l) in &SL {
@@ -34,6 +34,7 @@ fn main() {
             ends[l + m].push(s + m);
         } else {
             ends[l].push(s);
+            st.update(l - m, st.get(l - m) + 1);
         }
     }
     let mut ans = 0;
@@ -50,6 +51,9 @@ fn main() {
                 md!(ans);
             }
         }
+    }
+    for &l in &starts[0] {
+        st.update(l + m, st.get(l + m) + 1);
     }
     let end = 2 * m - 1;
     for &s in &ends[end] {
